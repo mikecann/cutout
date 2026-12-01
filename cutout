@@ -13,8 +13,10 @@ if [[ ! -f "$IMAGE_FILE" ]]; then
   exit 1
 fi
 
-dir=$(cd "$(dirname "$IMAGE_FILE")" && pwd)
-base=$(basename "$IMAGE_FILE")
+# -- and an absolute input path, so a name starting with "-" isn't read as an option.
+dir=$(cd "$(dirname -- "$IMAGE_FILE")" && pwd)
+base=$(basename -- "$IMAGE_FILE")
+INPUT_FILE="$dir/$base"
 if [[ "$base" == *.* ]]; then
   stem="${base%.*}"
   ext=".${base##*.}"
@@ -29,7 +31,7 @@ echo "Input:  $IMAGE_FILE"
 echo "Output: $OUTPUT_FILE"
 echo ""
 
-rembg i -m birefnet-portrait "$IMAGE_FILE" "$OUTPUT_FILE"
+rembg i -m birefnet-portrait "$INPUT_FILE" "$OUTPUT_FILE"
 
 echo ""
 echo "Background removal complete!"
