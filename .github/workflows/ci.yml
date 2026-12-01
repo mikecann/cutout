@@ -30,4 +30,4 @@ jobs:
         run: ./tests/test-deps.ps1
       - name: Bash syntax
         if: runner.os == 'macOS'
-        run: bash -n cutout install.sh uninstall.sh
+        run: for f in cutout install.sh uninstall.sh; do bash -n "$f"; done

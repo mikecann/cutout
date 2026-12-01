@@ -27,7 +27,7 @@ There is no build step, API key or application settings file.
 
 ```sh
 python3 -m unittest discover -s tests -v
-bash -n cutout install.sh uninstall.sh
+for f in cutout install.sh uninstall.sh; do bash -n "$f"; done
 pwsh -NoProfile -File tests/check-ps1.ps1
 pwsh -NoProfile -File tests/test-install.ps1
 pwsh -NoProfile -File tests/test-deps.ps1
