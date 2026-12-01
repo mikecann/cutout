@@ -62,6 +62,15 @@ class LauncherTests(unittest.TestCase):
                                        str(image.with_name(image.stem + "_nobg" + image.suffix))])
                 self.assertIn("Background removal complete!", result.stdout)
 
+    @unittest.skipIf(os.name == "nt", "POSIX launcher")
+    def test_relative_name_starting_with_a_dash(self):
+        (self.work / "-portrait.png").touch()
+        result = self.run_tool("-portrait.png")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        args = json.loads((self.work / "call.json").read_text())
+        # Absolute paths, so rembg can't read the name as an option.
+        self.assertEqual(args[3:], [str(self.work.resolve() / "-portrait.png"), str(self.work.resolve() / "-portrait_nobg.png")])
+
     def test_failure_does_not_report_success(self):
         image = self.work / "portrait.png"
         image.touch()
